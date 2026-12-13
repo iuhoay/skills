@@ -21,34 +21,37 @@ calls the existing `Draft` helpers, so the old shape can stay.
 method). Delete the helper the request made wrong. The extra service
 file is a layer, not a smaller change.
 
-## Voice: match `git log`, don't template
+## Commit message: the spec, not the log
 
-**Repo log:**
+**Request:** drop the redundant `ordered` scope from gallery display
+order. The old scope rebuilt a relation and skipped the preload.
 
-```
-fix: nil display_name without a profile
-feat: add profile.display_name
-```
-
-**Before (spam):**
+**Before (spam):** copy whatever `git log` showed last, or:
 
 ```
 ## Summary
-This PR improves user display name handling to be more robust.
+This commit improves gallery ordering to be more robust.
 
 ## Changes
-- Added a nil guard
-- Refactored related helpers
-- Updated docs
-
-## Test plan
-- [ ] Verify in UI
+- Removed WebPicture.ordered
 ```
 
 **After:**
 
 ```
-fix: nil display_name without a profile
+fix(gallery): drop the ordered scope from display order
+
+sort_by already decides the order. The scope built a fresh relation
+and skipped the preload.
 ```
 
-No body. The last commits didn't have one either.
+Subject is the decision. Body is the constraint the diff hides. No
+`git log` sample, no template.
+
+## PR body: don't invent a template
+
+No `.github/PULL_REQUEST_TEMPLATE.md`.
+
+**Before (spam):** Summary / Changes / Test plan.
+
+**After:** title is the commit subject. Body is the commit body.

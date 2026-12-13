@@ -2,7 +2,9 @@
 name: not-spam-pr
 description: >
   Stop spam PRs: only the change required for the request to be correct and
-  green, written in the repo's own commit/PR voice. On the request path,
+  green. Commit messages follow the written spec and say why the change
+  exists; PR text uses the repo's PR template or reuses the commit
+  message. On the request path,
   change or delete the existing implementation rather than wrapping it — a
   smaller overlay is still spam. Load when implementing a feature or bugfix,
   or when writing a commit message, PR title, or PR body. Do not wait for
@@ -21,7 +23,8 @@ allowed-tools:
 # Stop Spam PR
 
 House style during implementation and when writing git/PR text. Stop spam
-PRs: no drive-by files, no templated PR body.
+PRs: no drive-by files, no templated PR body. A commit message follows the
+written spec and says why the change exists.
 
 ## Auto-trigger
 
@@ -81,39 +84,53 @@ must continue. Tests, public APIs, and other house styles still are.
 A delete-and-rewrite of the request path is not drive-by. A new layer
 that exists so the old shape can stay is.
 
-## Voice
+## Commit message
+
+Purpose: the message is for the next reader of `git show`, without the chat
+and without the PR page. The diff already shows what moved. The message
+says why this change exists, and the constraint a later reader would get
+wrong from the diff alone. A subject or body that only restates the diff
+failed.
+
+Do not read `git log` to pick a style. This is the spec.
+
+Subject:
+
+- One line: `type(scope): decision`
+- `type` is `feat`, `fix`, `docs`, `chore`, `refactor`, or `test`
+- `scope` is the area in one word. No single area: `type: decision`
+- Imperative, present tense, no trailing period
+- The decision, not a filename and not "update X"
+- The language of the user's request
+
+Body:
+
+- Blank line, then prose wrapped at 72 columns
+- Why this change, what it replaces, what a later edit must not undo
+- Omit the body only when the subject already holds that why
+- No headings, no file list, no test plan, no "This commit", no emoji,
+  no trailer you add yourself, no marketing words (robust, comprehensive,
+  enhance, seamless)
+- A ticket id only if the user asked for one
+
+See [references/voice.md](references/voice.md).
+
+## PR text
 
 Before a PR title or body, load `vanilla-rails` and follow its review on
 this diff. Report only. Do not edit unless asked. If that skill is absent,
 or the diff is not Rails application code, skip the pass — do not invent a
 review.
 
-Before writing a commit message or PR title/body, read the repo:
+PR text is not a commit message. If `.github/PULL_REQUEST_TEMPLATE.md`
+exists, fill it. If it does not, the title is the commit subject and the
+body is the commit body — for multiple commits, write one to the same
+spec. Do not invent a second template.
 
-```bash
-git log -8 --format='%s%n%b---'
-```
-
-If opening or editing a PR, also read recent merged PR titles/bodies and
-`.github/PULL_REQUEST_TEMPLATE.md` if it exists.
-
-Match that voice. Do not upgrade it.
-
-- Conventional commits only if the last 8 use them
-- Empty body if the last 8 have empty bodies
-- Same language as the last 8
-- Ticket IDs only if the user asked or those commits use them
-
-Do not invent:
-
-- "This PR …"
-- Emoji (unless the last 8 use them)
-- Summary / Changes / Test plan / Checklist headings (unless a PR template in the repo asks for them)
-- Co-authored-by / Generated-by / Made-with trailers you add yourself
-- A file-by-file changelog
-- Marketing words (robust, comprehensive, enhance, seamless)
-
-See [references/voice.md](references/voice.md).
+Do not invent "This PR", emoji, Summary / Changes / Test plan headings, a
+trailer you add yourself, a file-by-file changelog, or marketing words.
+A template in the repo may require the headings. The commit message never
+does.
 
 ## Hard rules
 
@@ -121,8 +138,10 @@ See [references/voice.md](references/voice.md).
 - Don't wrap code on the request path when you can change or delete it.
 - Don't reformat a file you didn't functionally change.
 - Don't mix a second concern into the same diff.
-- Don't write commit or PR text without reading `git log` first.
-- Don't open a template the repo doesn't use.
+- Don't read `git log` to choose a commit-message style.
+- Don't write a commit message that breaks the spec, or that only restates the diff.
+- Don't put PR-template headings into a commit message.
+- Don't invent a PR template the repo does not have.
 - Don't silently open extra commits or extra PRs the user didn't ask for.
 
 See [examples/before-after.md](examples/before-after.md).

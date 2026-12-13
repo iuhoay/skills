@@ -7,7 +7,7 @@ This file provides guidance to coding agents working in this repository.
 A monorepo of [Agent Skills](https://agentskills.io/specification) for coding agents. Install via the skills CLI, `gh skill install`, or as a Pi package (`iuhoay-skills`).
 
 - **Package name**: iuhoay-skills
-- **Version**: 1.18.2
+- **Version**: 1.18.5
 - **License**: MIT
 - **Owner**: iuhoay (https://github.com/iuhoay)
 
@@ -71,11 +71,11 @@ Every challenge must cite facts from the environment; no hollow "have you consid
 
 ### Stop Spam PR (`not-spam-pr/`)
 
-Stop spam PRs: surgical diffs in the repo's own commit/PR voice.
+Stop spam PRs: surgical diffs. Commit messages follow the written spec and say why; PR text uses the repo's PR template or reuses the commit message.
 
 **Triggers:** implementing a feature or bugfix; writing a commit message, PR title, or PR body. Do not wait for "stop spam PR" / "drive-by". Before a PR title or body, hand off to vanilla-rails review and do not edit. A review asked for on its own is vanilla-rails. Skip planning/question-it, gh-stack mechanics, Linear issue work, and extras the user explicitly asked for.
 
-On the request path, change or delete the existing implementation rather than wrapping it. Match `git log` — no templated PR bodies, no drive-by refactors.
+On the request path, change or delete the existing implementation rather than wrapping it. A commit message follows the written spec and says why — do not sample `git log` for style. No templated PR bodies, no drive-by refactors.
 
 ### GitHub Stacked PRs (`gh-stack/`)
 

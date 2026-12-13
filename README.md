@@ -40,11 +40,11 @@ Every question carries hidden assumptions, so it questions the question first. E
 
 ### Stop Spam PR
 
-Stop spam PRs: only the change required for the request to be correct and green, written in the repo's own commit/PR voice.
+Stop spam PRs: only the change required for the request to be correct and green. Commit messages follow the written spec and say why; PR text uses the repo's PR template or reuses the commit message.
 
 **Agent skill:** `not-spam-pr` (auto-triggered on implement/fix and on commit/PR text)
 
-No drive-by refactors, extra files, or templated "This PR" bodies. On the request path, change or delete existing code rather than wrapping it. Match `git log`. Before a PR title or body, hand off to vanilla-rails review and do not edit. A review asked for on its own is vanilla-rails. Skip planning, gh-stack mechanics, and extras the user explicitly asked for.
+No drive-by refactors, extra files, or templated "This PR" bodies. On the request path, change or delete existing code rather than wrapping it. A commit message follows the written spec and says why the change exists. Do not sample `git log` for style. Before a PR title or body, hand off to vanilla-rails review and do not edit. A review asked for on its own is vanilla-rails. Skip planning, gh-stack mechanics, and extras the user explicitly asked for.
 
 ### GitHub Stacked PRs
 
