@@ -101,7 +101,6 @@ Subject:
 - `scope` is the area in one word. No single area: `type: decision`
 - Imperative, present tense, no trailing period
 - The decision, not a filename and not "update X"
-- The language of the user's request
 
 Body:
 

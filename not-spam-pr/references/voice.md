@@ -26,8 +26,6 @@ type(scope): decision
 - Imperative, present tense, no trailing period
 - The decision — what is now true that was not. Not a filename. Not
   "update X" or "misc fixes"
-- The language of the user's request. Do not switch to English to look
-  professional, and do not switch away from it either
 
 ## Body
 
