@@ -6,11 +6,11 @@ The spec is this file. Do not read `git log` to pick a style.
 
 The message is for the next reader of `git show`, without the chat and
 without the PR page. The diff already shows what moved. The message says
-why this change exists, and the constraint a later reader would get wrong
-from the diff alone.
+why this change exists.
 
 A subject or body that only restates the diff failed. A file list, a test
-plan, and a "This commit improves…" opener fail it too.
+plan, and a "This commit improves…" opener fail it too. So does an action
+the change did not take.
 
 ## Subject
 
@@ -31,8 +31,10 @@ type(scope): decision
 
 A blank line, then prose wrapped at 72 columns.
 
-The body is the why the subject cannot hold: what this replaces, what a
-later edit must not undo, what was left alone on purpose.
+The body is the why the subject cannot hold, including what this replaces.
+
+Do not add an action the change did not take. Not what a later edit must
+still do. Not what was left alone.
 
 Omit the body only when the subject already holds that why.
 

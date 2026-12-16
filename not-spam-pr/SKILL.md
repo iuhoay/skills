@@ -88,9 +88,8 @@ that exists so the old shape can stay is.
 
 Purpose: the message is for the next reader of `git show`, without the chat
 and without the PR page. The diff already shows what moved. The message
-says why this change exists, and the constraint a later reader would get
-wrong from the diff alone. A subject or body that only restates the diff
-failed.
+says why this change exists. A subject or body that only restates the diff
+failed. Do not add an action the change did not take.
 
 Do not read `git log` to pick a style. This is the spec.
 
@@ -105,7 +104,9 @@ Subject:
 Body:
 
 - Blank line, then prose wrapped at 72 columns
-- Why this change, what it replaces, what a later edit must not undo
+- Why this change, and what it replaces
+- No action the change did not take. Not what still must be done, not
+  what was left alone
 - Omit the body only when the subject already holds that why
 - No headings, no file list, no test plan, no "This commit", no emoji,
   no trailer you add yourself, no marketing words (robust, comprehensive,
@@ -139,6 +140,7 @@ does.
 - Don't mix a second concern into the same diff.
 - Don't read `git log` to choose a commit-message style.
 - Don't write a commit message that breaks the spec, or that only restates the diff.
+- Don't add an action the change did not take.
 - Don't put PR-template headings into a commit message.
 - Don't invent a PR template the repo does not have.
 - Don't silently open extra commits or extra PRs the user didn't ask for.

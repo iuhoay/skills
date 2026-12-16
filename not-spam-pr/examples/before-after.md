@@ -45,8 +45,7 @@ sort_by already decides the order. The scope built a fresh relation
 and skipped the preload.
 ```
 
-Subject is the decision. Body is the constraint the diff hides. No
-`git log` sample, no template.
+Subject is the decision. Body is why. No `git log` sample, no template.
 
 ## PR body: don't invent a template
 
